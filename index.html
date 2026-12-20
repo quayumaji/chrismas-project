@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dear You – Send a Letter</title>
+<meta name="description" content="Dear You: create an account, write a heartfelt letter for Christmas, New Year, love or friendship, and send it by WhatsApp or email.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liquid"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.01 0.02" numOctaves="2" seed="4"/><feDisplacementMap id="disp" in="SourceGraphic" scale="0"/></filter></svg>
+
+<header class="top"><span class="logo">Dear You</span><span class="tools"><button class="btn ghost" id="historyBtn" type="button" hidden>My letters</button><button class="btn ghost" id="theme" type="button">🌙</button><button class="btn ghost" id="logout" type="button" hidden>Log out</button></span></header>
+
+<section class="view on" id="v-auth">
+<div class="hero">
+<div class="layer snow" data-d="0.3" id="snow"></div>
+<div class="layer" data-d="0.8"><div class="env-f" style="left:6%;top:10%;animation-delay:-1s"></div><div class="env-f" style="right:6%;top:6%;width:90px;animation-delay:-3s"></div></div>
+<div class="layer" data-d="1.4"><div class="env-f" style="left:10%;bottom:6%;width:150px;animation-delay:-2s"></div><div class="env-f" style="right:8%;bottom:10%;width:110px;animation-delay:-4s"></div></div>
+<div class="hero-text">
+<h1>Say it in a letter.</h1>
+<p class="lead">Create a free account, write to someone you love and send it on WhatsApp or email.</p>
+<div class="card">
+<div class="tabs" role="tablist"><button type="button" role="tab" id="t-up" aria-selected="true">Create account</button><button type="button" role="tab" id="t-in" aria-selected="false">Log in</button></div>
+<form class="form" id="f-up" novalidate>
+<label>Username<input type="text" id="su-name" autocomplete="username" maxlength="30" placeholder="Your name or nickname"></label>
+<label>Gmail<input type="email" id="su-mail" autocomplete="email" maxlength="80" placeholder="you@gmail.com"></label>
+<label>Password<input type="password" id="su-pass" autocomplete="new-password" maxlength="60" placeholder="At least 6 characters"></label>
+<button class="btn" type="submit">Create account</button>
+</form>
+<form class="form" id="f-in" novalidate hidden>
+<label>Gmail<input type="email" id="li-mail" autocomplete="email" maxlength="80" placeholder="you@gmail.com"></label>
+<label>Password<input type="password" id="li-pass" autocomplete="current-password" maxlength="60"></label>
+<button class="btn" type="submit">Log in</button>
+</form>
+<p class="err" id="amsg" role="alert"></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="view" id="v-home"><div class="page">
+<h2>Welcome, <span id="hello"></span></h2>
+<p class="sub">What would you like to send today?</p>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section class="view" id="v-history"><div class="page">
+<button class="back" id="backHistory" type="button">Back to home</button>
+<h2>My letters</h2>
+<div class="history-tabs"><button type="button" class="active" data-filter="all">All</button><button type="button" data-filter="draft">Drafts</button><button type="button" data-filter="sent">Sent</button></div>
+<div class="history-list" id="historyList"></div>
+</div></section>
+
+<section class="view" id="v-compose"><div class="page">
+<button class="back" id="back1" type="button">Back to home</button>
+<h2 id="ctitle">Write a message</h2>
+<form class="form" id="f-c" style="margin-top:22px" novalidate>
+<div class="row">
+<label>Who is it for?<input type="text" id="c-to" maxlength="40" placeholder="Their name"></label>
+<label>From<input type="text" id="c-from" maxlength="40"></label>
+</div>
+<label>Starter<textarea class="template" id="c-template" rows="3" maxlength="350" placeholder="Optional starting phrase"></textarea></label>
+<div class="row">
+<label>Country / calling code<select id="c-country" autocomplete="country"><option value="">Choose a country</option></select><small>Select their country; type its name or code to jump to it. The calling code is added for you.</small></label>
+<label>Their WhatsApp number<input type="tel" id="c-phone" inputmode="tel" maxlength="20" placeholder="8012345678"><small>Enter the local number without its country code.</small></label>
+<label>Their email<input type="email" id="c-mail" maxlength="80" placeholder="name@email.com"><small>Optional if you add a WhatsApp number.</small></label>
+</div>
+<label>Your letter<textarea class="write" id="c-msg" maxlength="700" placeholder="Start writing here…"></textarea></label>
+<fieldset class="gift-picker">
+<legend>Add a little gift <span>Optional · preview only</span></legend>
+<label>Choose a surprise
+<select id="c-gift">
+<option value="">No gift this time</option>
+<option value="flowers">💐 A bunch of flowers</option>
+<option value="book">📚 A good book</option>
+<option value="sweets">🍫 A box of treats</option>
+<option value="plush">🧸 A cuddly friend</option>
+<option value="custom">🎁 Something else</option>
+</select>
+</label>
+<label id="customGiftRow" hidden>Gift idea<input type="text" id="c-custom-gift" maxlength="60" placeholder="What would you like to give?"></label>
+<label>A note with the gift<textarea id="c-gift-note" rows="2" maxlength="180" placeholder="Add a short personal note (optional)"></textarea></label>
+<p class="gift-disclaimer">This is a gift idea in the letter only. No item is purchased or delivered.</p>
+</fieldset>
+<div class="row">
+<label>Keep link for<select id="c-expiry"><option value="0">No expiry</option><option value="1">1 day</option><option value="7">7 days</option><option value="30">30 days</option></select></label>
+<label>Letter password<input type="password" id="c-password" maxlength="60" autocomplete="new-password" placeholder="Optional"></label>
+</div>
+<div class="draft-status" id="draftStatus"></div>
+<p class="err" id="cerr" role="alert"></p>
+<div class="actions compose-actions"><button class="btn ghost" id="preview" type="button">Preview</button><button class="btn" type="submit">Send letter</button></div>
+</form>
+</div></section>
+
+<section class="view" id="v-sent"><div class="page">
+<div class="stage" id="stage">
+<button class="env" id="env" type="button" aria-label="Open the envelope"><span class="seal" id="sealIcon">🎄</span><span class="to" id="envTo"></span></button>
+<p class="hint" id="hint">Your letter is ready. Tap the envelope to see how they will open it.</p>
+<div class="paper" id="paper" aria-live="polite"></div>
+<article class="gift-reveal" id="giftReveal" hidden><span class="gift-emoji" id="giftEmoji"></span><div><small>A LITTLE GIFT FOR YOU</small><h3 id="giftName"></h3><p id="giftNote"></p></div></article>
+<div class="actions"><a class="btn wa" id="wa" target="_blank" rel="noopener" hidden>Send on WhatsApp</a><button class="btn" id="emailbtn" type="button" hidden>Send by email</button><button class="btn" id="share" type="button">Share</button></div>
+<p class="note" id="note"></p>
+<div class="actions"><button class="btn ghost" id="copy" type="button">Copy link</button><button class="btn ghost" id="replay" type="button">Open again</button><button class="btn ghost" id="another" type="button">Write another</button><button class="btn ghost" id="home" type="button">Home</button></div>
+</div>
+</div></section>
+
+<footer>Dear You stores accounts and letters in this browser. Protected letter links support password access; use HTTPS hosting for secure access across devices.</footer>
+
+<script src="country-codes.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
